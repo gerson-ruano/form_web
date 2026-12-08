@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block contenido %}
+
+
+<div class="max-w-6xl mx-auto bg-white p-8 mt-2 shadow-md rounded-xl">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-3xl font-bold">📂 Registros disponibles</h1>
+            <p class="text-gray-600 mt-2">Descargar los datos del formulario para compartir fácilmente</p>
+        </div>
+    </div>
+
+    {% if archivos %}
+        <table class="min-w-full border border-gray-300">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="p-2 text-left">Archivo</th>
+                    <th class="p-2 text-center">Tamaño</th>
+                    <th class="p-2 text-center"></th>
+                    <th class="p-2 text-left">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for archivo in archivos %}
+                <tr class="border-t">
+                    <td class="p-2">{{ archivo.nombre }}</td>
+                    <td class="p-2 text-center">{{ archivo.tamaño }}</td>
+                    <td class="p-2 text-center">
+                        <a href="{{ url_for('descargar', nombre=archivo.nombre) }}"
+                           class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 mb-2 rounded">
+                           Descargar
+                        </a>
+                    </td>
+                    <td class="p-2 text-center">
+                        <a href="{{ url_for('eliminar', nombre=archivo.nombre) }}"
+                           class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded">
+                           Eliminar
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="text-gray-600 text-center mt-4">No hay registros disponibles.</p>
+    {% endif %}
+</div>
+
+
+{% endblock %}
